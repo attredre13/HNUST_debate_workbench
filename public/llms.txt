@@ -1,0 +1,6 @@
+# HNUST Debate Workbench
+
+> 湖南科技大学校辩论队内部工作台（纯本地零服务器，GitHub 共享）
+
+- Docs: docs/PRODUCT_DESIGN.md, docs/UI_DESIGN_SYSTEM.md
+- MCP Entry: mcp/server.ts (M5)

@@ -1,0 +1,47 @@
+{
+  "name": "hnust-debate-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "湖南科技大学校辩论队内部工作台（纯本地零服务器 · GitHub 共享 · 三方案 UI Demo · 类 ima AI/MCP 知识库）",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsx scripts/generate-llms-txt.ts && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "kb:validate": "tsx scripts/validate-kb.ts",
+    "test": "vitest run",
+    "test:e2e": "python3 tests/e2e/run_e2e.py --tier all",
+    "kb": "tsx mcp/cli.ts",
+    "mcp:start": "tsx mcp/server.ts",
+    "gate": "pnpm typecheck && pnpm lint && pnpm kb:validate && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "lucide-react": "^1.98.0",
+    "minisearch": "^7.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-boundaries": "^7.4.5",
+    "happy-dom": "^21.0.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -24,15 +24,15 @@
 
 | 里程碑 | 内容摘要 | 状态 | Commit | 验证命令 |
 |---|---|---|---|---|
-| **M0** | 锁定 Goal、计划、断点续跑台账、`.gitignore`、`AGENTS.md` + 工具桥接、`.cursor/rules/`、`docs/memory/`，首次 SHA-256 推送 | `IN_PROGRESS` | (待提交) | `git status --short`（无 `.agents/teamwork/`） |
-| **M1** | 开发环境脚手架（`package.json`, `tsconfig`, `vite`, `vitest`, `eslint` 六层边界, `.agents/environment.json`, `scripts/setup.sh`）、产品与 UI 设计文档、L3 Specs/ADRs/Prompts/Skills、L0 `src/shared/` | `PENDING` | — | `pnpm typecheck && pnpm lint && pnpm build` |
-| **M2** | L1 `src/domain/` Zod Schema 与业务不变量、L2 `src/core/`（CJK MiniSearch、分类器、BYOK AI、Storage、Registry）、HNUST 2024–2026 脱敏 `data/fixtures/`、`scripts/validate-kb.ts`、单元测试 | `PENDING` | — | `pnpm typecheck && pnpm lint && pnpm kb:validate && pnpm test` |
+| **M0** | 锁定 Goal、计划、断点续跑台账、`.gitignore`、`AGENTS.md` + 工具桥接、`.cursor/rules/`、`docs/memory/`，首次 SHA-256 推送 | `DONE` | `6f12048` | `git status --short`（无 `.agents/teamwork/`） |
+| **M1** | 开发环境脚手架（`package.json`, `tsconfig`, `vite`, `vitest`, `eslint` 六层边界, `.agents/environment.json`, `scripts/setup.sh`）、产品与 UI 设计文档、L3 Specs/ADRs/Prompts/Skills、L0 `src/shared/` | `DONE` | (本轮 M1 提交) | `pnpm typecheck && pnpm lint && pnpm build` |
+| **M2** | L1 `src/domain/` Zod Schema 与业务不变量、L2 `src/core/`（CJK MiniSearch、分类器、BYOK AI、Storage、Registry）、HNUST 2024–2026 脱敏 `data/fixtures/`、`scripts/validate-kb.ts`、单元测试 | `IN_PROGRESS` | — | `pnpm typecheck && pnpm lint && pnpm kb:validate && pnpm test` |
 | **M3** | L3 五个严格同级隔离原子模块（`knowledge-base` / `org-workbench` / `campus-tournament` / `treasury-cashier` / `ai-copilot`）+ 模块测试 | `PENDING` | — | `pnpm typecheck && pnpm lint && pnpm test` |
 | **M4** | L4 三套结构迥异 HNUST UI 方案（`立言书院` / `科峰工坊` / `樱园月湖`）+ L5 Hash 路由、对比总览页、切换器、存储工具栏、`⌘K` | `PENDING` | — | `pnpm typecheck && pnpm lint && pnpm kb:validate && pnpm test && pnpm build` |
 | **M5** | 本地 stdio MCP Server、CLI (`mcp/cli.ts`)、`scripts/generate-llms-txt.ts`、`public/llms.txt`、GitHub CI/Pages 工作流、集成测试 | `PENDING` | — | `pnpm gate` |
 | **M6** | `TEST_INFRA.md`、`tests/e2e/run_e2e.py`、`TEST_READY.md`、浏览器实机视觉审查三套方案、全量验证、收尾记忆更新与最终推送 | `PENDING` | — | `pnpm gate && pnpm test:e2e` |
 
-- **Next Action**：立即提交并推送 `M0` 到 `origin main`，然后无停顿开始 `M1`。
+- **Next Action**：进入 `M2`，实现 L1 `src/domain/` Zod 4 Schema 与纯业务不变量、L2 `src/core/`（CJK `MiniSearch` + 启发式分类器 + BYOK AI + Storage + Registry）、脱敏 `data/fixtures/`、`scripts/validate-kb.ts` 与单元测试。
 
 ## 4. 断点续跑协议（任何新会话/新成员必读）
 
