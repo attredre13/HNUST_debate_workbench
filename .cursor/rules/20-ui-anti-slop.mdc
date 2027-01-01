@@ -1,0 +1,14 @@
+---
+description: 反 AI 味 UI 设计红线、离线 CJK 排版与三方案差异化规范
+globs: src/proposals/**/*,src/modules/**/*,src/shared/**/*.css,src/app/**/*,index.html
+alwaysApply: false
+---
+# UI 与反 AI 味规范
+
+- 使用 Pure Vanilla CSS + `--wb-*` 语义 Token，不使用 Tailwind，不引入 Google Fonts 或任何外部 CDN。
+- **AS-01**：禁止紫/靛/粉渐变与光球，禁止 UI chrome/卡片使用 `linear-gradient`/`radial-gradient`。
+- **AS-02**：禁止 `backdrop-filter: blur` 玻璃拟态。
+- **AS-03**：UI 标题、按钮、导航禁止装饰性 Emoji（`✨🤖🚀🔥💡🎉`）。
+- **AS-05**：克制圆角（A: `0–2px` 无阴影 / B: `4–6px` / C: `8–12px`），禁止 `9999px` 胶囊按钮。
+- **AS-06**：禁止虚假 `animate-pulse`/`animate-ping` 指示灯，所有 KPI 来自实时数据集计算。
+- **AS-09**：所有文本满足 WCAG 2.1 AA（≥4.5:1），主阅读文本与主按钮 ≥7.0:1；使用 `tabular-nums`，禁止中文斜体（faux-italic）。

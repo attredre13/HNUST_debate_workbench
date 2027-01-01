@@ -1,0 +1,11 @@
+---
+description: 六层单向无环架构与同级模块隔离规范
+globs: src/**/*
+alwaysApply: false
+---
+# 架构边界规范（L0–L5）
+
+- 依赖只允许向下：`app (L5) -> proposals (L4) -> modules/* (L3) -> core (L2) -> domain (L1) -> shared (L0)`。
+- `src/modules/*/` 之间严禁互相 `import`；跨模块通信走 `src/domain/` 契约与 `src/shared/event-bus.ts`。
+- `src/domain/` 与 `src/core/kb-engine/` 严禁引入 `react`、`react-dom`、`window`、`document`、`localStorage`。
+- 任何新增或重构完成后必须通过 `pnpm typecheck && pnpm lint`。

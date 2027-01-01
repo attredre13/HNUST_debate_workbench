@@ -1,0 +1,29 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Local private HNUST team data (NEVER commit real member/finance/speech data to public GitHub)
+data/workspace/
+
+# Local secrets & environment overrides
+.env
+.env.local
+.env.*.local
+
+# Internal agent coordination artifacts (ephemeral; keep repo clean)
+.agents/teamwork/
+
+# Logs & OS noise
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/e2e/artifacts/

@@ -1,0 +1,12 @@
+---
+description: 领域数据模型、知识库双轴与财务不变量规范
+globs: src/domain/**/*,data/**/*,scripts/validate-kb.ts
+alwaysApply: false
+---
+# 领域与数据规范
+
+- 所有公共夹具保存在 `data/fixtures/`，严禁真实学号、手机号、身份证号、真实账单或未公开校队辩论稿；真实数据只放 `.gitignore` 隔离的 `data/workspace/`。
+- 知识库论文严格分离 `materials/papers/pdf/` 与 `materials/papers/caj/`，禁止混放扩展名。
+- 辩论稿允许 `推论稿` 与 `结辩价值稿` 缺省（不得报错）。
+- 组织架构：严格 1 队长 + x 副队 + x 组长，副队可兼任组长且人数去重。
+- 财务不变量：`accountantId !== cashierId`（账钱分离）、三级审批 `<¥50 / ¥50–¥100 / >¥100`、双签票据、重复发票号拦截、月度差额 `¥0.00`。

@@ -1,0 +1,11 @@
+---
+description: 类 ima AI 助手、Dry-Run 写操作门禁与本地 MCP Server 规范
+globs: mcp/**/*,src/core/ai/**/*,src/modules/ai-copilot/**/*
+alwaysApply: false
+---
+# MCP 与 AI 协作规范
+
+- MCP Server 与 CLI 直接复用 `src/domain/` 和 `src/core/kb-engine/`，禁止复制业务逻辑。
+- 所有写操作/修改分类工具（如 `kb_upsert_motion`）默认 `dryRun: true`，必须返回预览 patch，经用户明确点击 `确认写入` 或显式 `dryRun: false` 才执行。
+- 问答必须附带可点击/可追溯的信源引用 `[1]`，禁止无据编造辩题史料或财务数字。
+- 严禁把 API Key 写入仓库或日志，仅支持本地 BYOK 配置（`localStorage` 或 `.env.local`）。
